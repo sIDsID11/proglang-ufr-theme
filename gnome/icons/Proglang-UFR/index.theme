@@ -1,0 +1,19 @@
+[Icon Theme]
+Name=Proglang-UFR
+Comment=Adwaita folder artwork by the GNOME Project, recolored with the University of Freiburg palette
+Inherits=Adwaita,hicolor
+Directories=scalable/places,scalable/mimetypes
+
+[scalable/places]
+Size=128
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Places
+
+[scalable/mimetypes]
+Size=128
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=MimeTypes

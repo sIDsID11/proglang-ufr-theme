@@ -96,6 +96,7 @@ jobs:
                         gtk3.enable = true;
                         gtk4.enable = true;
                         shell.enable = true;
+                        icons.enable = true;
                       };
                     };
                   programs = pkgs.lib.genAttrs
@@ -109,6 +110,9 @@ jobs:
                 && result.config.xdg.dataFile."${shellDir}/palette-dark.css".source
                   == theme.themePaths.gnome.shell.unidark
                 && result.config.xdg.dataFile ? "themes/proglang-ufr-unilight"
+                && result.config.xdg.dataFile."icons/Proglang-UFR".source
+                  == "${theme.packages.${builtins.currentSystem}.gnome}/share/icons/Proglang-UFR"
+                && result.config.dconf.settings."org/gnome/desktop/interface"."icon-theme" == "Proglang-UFR"
               ); result.activationPackage.drvPath;
               managedGtk = mkHome modules.gnome {
                 gtk.enable = true;

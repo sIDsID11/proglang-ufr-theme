@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 let
   cfg = config.proglang-ufr-theme.gnome;
   themes = (import ../theme-paths.nix).gnome;
@@ -9,6 +9,9 @@ let
     @import url("proglang-ufr-dark.css");
   '';
   homeManagerGtk4 = config.gtk.enable && config.gtk.gtk4.enable;
+  homeManagerGtk3 = config.gtk.enable && config.gtk.gtk3.enable;
+  iconTheme = "Proglang-UFR";
+  gnomePackage = (import ../packages.nix pkgs).gnome;
 in
 {
   options.proglang-ufr-theme.gnome = {
@@ -31,9 +34,16 @@ in
       description = "Add the palette imports to GTK 4's gtk.css. Disable to add the imports yourself.";
     };
     shell.enable = lib.mkEnableOption "installation of the ProgLang UFR Shell extension";
+    icons.enable = lib.mkEnableOption "the ProgLang UFR folder icon theme";
   };
 
   config = lib.mkIf cfg.enable (lib.mkMerge [
+    (lib.mkIf cfg.icons.enable {
+      xdg.dataFile."icons/${iconTheme}".source = "${gnomePackage}/share/icons/${iconTheme}";
+      gtk.iconTheme = lib.mkIf config.gtk.enable (lib.mkDefault { name = iconTheme; });
+      dconf.settings."org/gnome/desktop/interface"."icon-theme" =
+        lib.mkIf (!homeManagerGtk3) (lib.mkDefault iconTheme);
+    })
     (lib.mkIf cfg.gtk3.enable {
       xdg.dataFile = lib.mapAttrs' (
         variant: source: lib.nameValuePair "themes/proglang-ufr-${variant}" { inherit source; }

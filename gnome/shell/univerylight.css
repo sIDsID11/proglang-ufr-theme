@@ -38,18 +38,38 @@
   border-color: #D7D8EC;
 }
 
-.popup-menu-item, .calendar .calendar-day, .calendar .calendar-day-heading,
-.calendar .calendar-month-header .calendar-month-label,
-.calendar .calendar-month-header .pager-button,
+.popup-menu-item,
 .quick-settings .icon-button, .quick-toggle, .quick-toggle-has-menu,
 .list-search-result, .search-provider-icon {
   color: #000000;
 }
 
+.calendar .calendar-day, .calendar .calendar-day-heading,
+.calendar .calendar-month-header .calendar-month-label,
+.calendar .calendar-month-header .pager-button {
+  background-color: transparent;
+  color: #000000;
+}
+
+.calendar .calendar-month-header .calendar-month-label {
+  color: #000000 !important;
+}
+
+.calendar .calendar-day:hover, .calendar .calendar-day:focus,
+.calendar .calendar-month-header .pager-button:hover,
+.calendar .calendar-month-header .pager-button:focus {
+  background-color: #D7D8EC;
+}
+
+.calendar .calendar-day:active,
+.calendar .calendar-month-header .pager-button:active {
+  background-color: #AFB1D8;
+}
+
 .popup-menu-item:hover, .popup-menu-item:focus, .popup-menu-item:selected,
 .quick-toggle:hover, .quick-toggle-has-menu:hover,
 .quick-settings .icon-button:hover,
-.message:hover, .calendar .calendar-day:hover,
+.message:hover,
 .events-button:hover, .world-clocks-button:hover, .weather-button:hover,
 .datemenu-today-button:hover,
 .list-search-result:hover, .search-provider-icon:hover,
@@ -74,10 +94,14 @@
 .quick-settings .quick-toggle:checked,
 .quick-settings .quick-toggle-has-menu:checked,
 .quick-settings .quick-toggle-has-menu:checked .quick-toggle-menu-button,
-.quick-toggle-menu .header .icon.active,
-.calendar .calendar-day.calendar-today {
+.quick-toggle-menu .header .icon.active {
   background-color: #344A9A;
   color: #ffffff;
+}
+
+.calendar .calendar-day.calendar-today {
+  background-color: #344A9A;
+  color: #ffffff !important;
 }
 
 .calendar .calendar-day:selected, .list-search-result:selected,

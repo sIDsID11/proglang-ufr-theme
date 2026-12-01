@@ -58,6 +58,7 @@ opt-in.
     gtk3.enable = true;
     gtk4.enable = true;
     shell.enable = false;
+    icons.enable = false;
   };
 }
 ```
@@ -80,16 +81,21 @@ palettes. Enable the extension separately with the command under GNOME Shell
 below. The module leaves the extension list and desktop preference under your
 control.
 
+Set `icons.enable = true` to install and select the Freiburg folder icon
+theme. If you already set an icon theme in Home Manager, that setting
+takes precedence. Reopen Files after switching.
+
 To remove, first restore your GTK 3 theme and disable the Shell extension if
 active. Remove any GTK 4 imports you added manually. Disable the relevant
 module options and run `home-manager switch` again, then restart apps.
 
 Without Home Manager, `nix build path:.#gnome` creates a package with named
 GTK 3 themes in `result/share/themes/` and GTK 4 and Shell files in
-`result/share/proglang-ufr-theme/`. Use those paths in place of the checkout
+`result/share/proglang-ufr-theme/`. The icon theme is in
+`result/share/icons/Proglang-UFR/`. Use those paths in place of the checkout
 paths below if installing from the package. The flake also exposes
-`themePaths.gnome.gtk3`, `themePaths.gnome.gtk4`, `themePaths.gnome.shell`,
-and `themePaths.gnome.shellExtension` for direct use.
+`themePaths.gnome.gtk3`, `themePaths.gnome.gtk4`, `themePaths.gnome.shell`, and
+`themePaths.gnome.shellExtension` for direct use.
 
 ## Manual installation
 
@@ -189,6 +195,26 @@ To restore the stock Shell, run
 `gnome-extensions disable proglang-ufr-theme@proglang.github.io`. Remove the
 four files you installed from the extension directory, then remove the empty
 directory.
+
+### Folder icons
+
+The icon theme uses the GNOME Project’s Adwaita artwork for regular and
+special folders such as Home, Desktop, and Downloads. The build replaces the
+blue fills and gradient stops with Freiburg palette colors in both appearances.
+The theme inherits the other Adwaita icons, including symbolic sidebar icons.
+Upstream artwork licenses are included in the package.
+
+```sh
+nix build path:.#gnome
+mkdir -p "$gnome_data/icons"
+ln -sT "$PWD/result/share/icons/Proglang-UFR" "$gnome_data/icons/Proglang-UFR"
+gsettings get org.gnome.desktop.interface icon-theme
+gsettings set org.gnome.desktop.interface icon-theme 'Proglang-UFR'
+```
+
+Save the previous icon theme name before switching. To remove the theme,
+restore that name and remove the `Proglang-UFR` link. With Home Manager,
+set `icons.enable = false` and rebuild.
 
 ## Regeneration and checks
 

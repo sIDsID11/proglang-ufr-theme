@@ -318,6 +318,7 @@ in your config). See `opencode/README.md`.
 ## GNOME
 
 The four variants are available for GTK 3, GTK 4/libadwaita, and GNOME Shell.
+An optional icon theme supplies Freiburg-colored folder artwork for Files.
 GTK 4 and the optional Shell extension follow GNOME's Dark Style toggle.
 GTK 3 uses named Adwaita-based themes. See the [GNOME guide](gnome/README.md)
 for supported versions, installation, and removal. Regenerate with
