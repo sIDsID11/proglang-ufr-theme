@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/Bluemerant/proglang-ufr-theme/actions/workflows/ci.yml)
 
-Uni Freiburg colourschemes for Neovim, VS Code, terminals and OpenCode, plus an
+Uni Freiburg colourschemes for Neovim, VS Code, terminals, OpenCode, and GNOME, plus an
 optional full-screen dashboard with a progλang logo.
 
 The repo ships three independent modules:
@@ -315,12 +315,20 @@ scripts/generate-terminals.sh
 `~/.config/opencode/themes/` and select one with `/theme` (or the `theme` entry
 in your config). See `opencode/README.md`.
 
+## GNOME
+
+The four variants are available for GTK 3, GTK 4/libadwaita, and GNOME Shell.
+GTK 4 and the optional Shell extension follow GNOME's Dark Style toggle.
+GTK 3 uses named Adwaita-based themes. See the [GNOME guide](gnome/README.md)
+for supported versions, installation, and removal. Regenerate with
+`scripts/generate-gnome.sh`.
+
 ## Nix
 
-Build the Neovim plugin and VS Code extension from the checkout:
+Build the Neovim plugin, VS Code extension, and GNOME theme assets from the checkout:
 
 ```sh
-nix build path:.#neovim path:.#vscode
+nix build path:.#neovim path:.#vscode path:.#gnome
 nix flake check --all-systems --no-build path:.
 ```
 
@@ -344,7 +352,7 @@ example `proglang-theme.themePaths.kitty.unilight` or
 
 If you use Home Manager, pass the input to your home configuration and import
 `homeManagerModules.default` or any individual module (`ghostty`, `kitty`,
-`zsh`, `opencode`, `neovim`). Each integration is off by default:
+`zsh`, `opencode`, `neovim`, `gnome`). Each integration is off by default:
 
 ```nix
 {
@@ -356,6 +364,7 @@ If you use Home Manager, pass the input to your home configuration and import
     zsh.enable = true;
     opencode.enable = true;
     neovim = { enable = true; variant = "unilight"; };
+    gnome = { enable = true; gtk4.enable = true; };
   };
 }
 ```

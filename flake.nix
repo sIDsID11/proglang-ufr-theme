@@ -1,5 +1,5 @@
 {
-  description = "Uni Freiburg themes for editors, terminals, and OpenCode";
+  description = "Uni Freiburg themes for editors, terminals, OpenCode, and GNOME";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 

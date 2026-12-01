@@ -17,6 +17,8 @@ on:
       - 'terminals/kitty/**'
       - 'terminals/oh-my-zsh/proglang.zsh-theme'
       - 'opencode/themes/**'
+      - 'gnome/**'
+      - 'scripts/test-gnome-css.py'
   pull_request:
     paths:
       - '.github/workflows/nix.yml'
@@ -33,6 +35,8 @@ on:
       - 'terminals/kitty/**'
       - 'terminals/oh-my-zsh/proglang.zsh-theme'
       - 'opencode/themes/**'
+      - 'gnome/**'
+      - 'scripts/test-gnome-css.py'
 
 permissions:
   contents: read
@@ -70,26 +74,57 @@ jobs:
                 { inherit (pkgs) lib; };
               modules = theme.homeManagerModules or {};
               integrations = builtins.attrNames (removeAttrs modules [ "default" ]);
+              home = {
+                username = "ci";
+                homeDirectory = "/home/ci";
+                stateVersion = "26.05";
+              };
+              mkHome = module: settings: hm.homeManagerConfiguration {
+                inherit pkgs;
+                modules = [ module { inherit home; } settings ];
+              };
               evaluate = name: module: let
                 enabled = if name == "default" then integrations else [ name ];
-              in (hm.homeManagerConfiguration {
-                inherit pkgs;
-                modules = [
-                  module
-                  {
-                    home = {
-                      username = "ci";
-                      homeDirectory = "/home/ci";
-                      stateVersion = "26.05";
+                hasGnome = builtins.elem "gnome" enabled;
+                result = mkHome module {
+                  proglang-ufr-theme = pkgs.lib.genAttrs enabled
+                    (_: { enable = true; }) // pkgs.lib.optionalAttrs hasGnome {
+                      gnome = {
+                        enable = true;
+                        light = "univerylight";
+                        dark = "unidark";
+                        gtk3.enable = true;
+                        gtk4.enable = true;
+                        shell.enable = true;
+                      };
                     };
-                    proglang-ufr-theme = pkgs.lib.genAttrs enabled
-                      (_: { enable = true; });
-                    programs = pkgs.lib.genAttrs
-                      (builtins.filter (app: app != "opencode") enabled)
-                      (_: { enable = true; });
-                  }
-                ];
-              }).activationPackage.drvPath;
+                  programs = pkgs.lib.genAttrs
+                    (builtins.filter (app: app != "opencode" && app != "gnome") enabled)
+                    (_: { enable = true; });
+                };
+                shellDir = "gnome-shell/extensions/proglang-ufr-theme@proglang.github.io";
+              in assert !hasGnome || (
+                result.config.xdg.configFile."gtk-4.0/proglang-ufr-light.css".source
+                  == theme.themePaths.gnome.gtk4.univerylight
+                && result.config.xdg.dataFile."${shellDir}/palette-dark.css".source
+                  == theme.themePaths.gnome.shell.unidark
+                && result.config.xdg.dataFile ? "themes/proglang-ufr-unilight"
+              ); result.activationPackage.drvPath;
+              managedGtk = mkHome modules.gnome {
+                gtk.enable = true;
+                gtk.gtk4.extraCss = "/* user CSS */";
+                proglang-ufr-theme.gnome = { enable = true; gtk4.enable = true; };
+              };
+              ownCss = mkHome modules.gnome {
+                xdg.configFile."gtk-4.0/gtk.css".text = "/* user CSS */";
+                proglang-ufr-theme.gnome = {
+                  enable = true;
+                  gtk4 = { enable = true; manageCss = false; };
+                };
+              };
             in
+            assert pkgs.lib.hasInfix "proglang-ufr-light.css" managedGtk.config.xdg.configFile."gtk-4.0/gtk.css".text;
+            assert pkgs.lib.hasInfix "/* user CSS */" managedGtk.config.xdg.configFile."gtk-4.0/gtk.css".text;
+            assert ownCss.config.xdg.configFile."gtk-4.0/gtk.css".text == "/* user CSS */";
             builtins.mapAttrs evaluate modules
           '

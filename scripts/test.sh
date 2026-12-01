@@ -81,4 +81,18 @@ for f in files:
     assert theme.get("$schema") and theme.get("base") and (theme.get("dark") or theme.get("light")), f
 PY
 
-echo "proglang-ufr-theme: colourschemes, theme switcher, dashboard, VS Code, terminal and OpenCode themes OK"
+# GNOME palette, contrast and reproducible generated assets.
+(
+    gnome_tmp=$(mktemp -d)
+    trap 'rm -rf "$gnome_tmp"' EXIT
+    scripts/generate-gnome.sh "$gnome_tmp"
+    diff -r gnome/gtk3 "$gnome_tmp/gtk3"
+    diff -r gnome/gtk4 "$gnome_tmp/gtk4"
+    diff -r -x extension.js -x metadata.json gnome/shell "$gnome_tmp/shell"
+    nvim --headless --clean --cmd "set rtp+=$PWD" -l scripts/test-gnome.lua
+    if command -v node >/dev/null 2>&1; then
+        node --input-type=module --check < gnome/shell/extension.js
+    fi
+)
+
+echo "proglang-ufr-theme: colourschemes, theme switcher, dashboard, VS Code, terminal, OpenCode and GNOME themes OK"

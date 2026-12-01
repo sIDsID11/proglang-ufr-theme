@@ -1,0 +1,7 @@
+{
+  "uuid": "proglang-ufr-theme@proglang.github.io",
+  "name": "ProgLang UFR Theme",
+  "description": "University of Freiburg colors for GNOME Shell",
+  "shell-version": ["49", "50"],
+  "url": "https://github.com/Bluemerant/proglang-ufr-theme"
+}

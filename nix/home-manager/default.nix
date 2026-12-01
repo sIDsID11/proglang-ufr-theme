@@ -5,5 +5,6 @@
     ./zsh.nix
     ./opencode.nix
     ./neovim.nix
+    ./gnome.nix
   ];
 }
